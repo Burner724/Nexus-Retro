@@ -1,0 +1,110 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "HelixLauncher/1.0.0": {
+        "dependencies": {
+          "Microsoft.Web.WebView2": "1.0.3856.49",
+          "ReaLTaiizor": "3.8.1.3",
+          "Microsoft.Web.WebView2.Core": "1.0.3856.49",
+          "Microsoft.Web.WebView2.WinForms": "1.0.3856.49",
+          "Microsoft.Web.WebView2.Wpf": "1.0.3856.49"
+        },
+        "runtime": {
+          "HelixLauncher.dll": {}
+        }
+      },
+      "Microsoft.Web.WebView2/1.0.3856.49": {
+        "runtimeTargets": {
+          "runtimes/win-arm64/native/WebView2Loader.dll": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "1.0.3856.49"
+          },
+          "runtimes/win-x64/native/WebView2Loader.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "1.0.3856.49"
+          },
+          "runtimes/win-x86/native/WebView2Loader.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "1.0.3856.49"
+          }
+        }
+      },
+      "ReaLTaiizor/3.8.1.3": {
+        "runtime": {
+          "lib/net10.0-windows7.0/ReaLTaiizor.dll": {
+            "assemblyVersion": "3.8.1.3",
+            "fileVersion": "3.8.1.3"
+          }
+        }
+      },
+      "Microsoft.Web.WebView2.Core/1.0.3856.49": {
+        "runtime": {
+          "Microsoft.Web.WebView2.Core.dll": {
+            "assemblyVersion": "1.0.3856.49",
+            "fileVersion": "1.0.3856.49"
+          }
+        }
+      },
+      "Microsoft.Web.WebView2.WinForms/1.0.3856.49": {
+        "runtime": {
+          "Microsoft.Web.WebView2.WinForms.dll": {
+            "assemblyVersion": "1.0.3856.49",
+            "fileVersion": "1.0.3856.49"
+          }
+        }
+      },
+      "Microsoft.Web.WebView2.Wpf/1.0.3856.49": {
+        "runtime": {
+          "Microsoft.Web.WebView2.Wpf.dll": {
+            "assemblyVersion": "1.0.3856.49",
+            "fileVersion": "1.0.3856.49"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HelixLauncher/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Web.WebView2/1.0.3856.49": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-OOBKvFgK0pUKcndvTK6/jUsbrPRwce62Wt/0hkJWDsK2AcsJ2ylOS/mLa4xAcNUTOs96YIjpPN4AHMADXJcrgQ==",
+      "path": "microsoft.web.webview2/1.0.3856.49",
+      "hashPath": "microsoft.web.webview2.1.0.3856.49.nupkg.sha512"
+    },
+    "ReaLTaiizor/3.8.1.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZIIXX5Elr/+Z+LDHviUQGQa3O3Ah2oDIIaYKwm5gpAHcxGWsjIsidsXQBWU1c8mrZHx3JmHr8SS4hmf9Ohpm6w==",
+      "path": "realtaiizor/3.8.1.3",
+      "hashPath": "realtaiizor.3.8.1.3.nupkg.sha512"
+    },
+    "Microsoft.Web.WebView2.Core/1.0.3856.49": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Web.WebView2.WinForms/1.0.3856.49": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Web.WebView2.Wpf/1.0.3856.49": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

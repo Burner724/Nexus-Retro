@@ -1,0 +1,9 @@
+helix.secrets.json
+helix.user.json
+*.local.json
+data/runtime/
+dist/
+dist-electron/
+node_modules/
+launcher/bin/
+launcher/obj/

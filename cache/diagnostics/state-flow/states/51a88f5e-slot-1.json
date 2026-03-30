@@ -1,0 +1,12 @@
+{
+  "slot": 1,
+  "state": {
+    "system": "gbc",
+    "corePath": "",
+    "romPath": "C:\\Users\\leogr\\Downloads\\Helix Desktop\\cache\\diagnostics\\state-flow\\roms\\state-flow-test.gbc",
+    "running": true,
+    "paused": false,
+    "frameCount": 5,
+    "inputs": {}
+  }
+}

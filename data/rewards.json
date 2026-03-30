@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "createdAt": "2026-03-27T00:00:00.000Z",
+  "updatedAt": "2026-03-29T21:04:02.738Z",
+  "brains": {
+    "planner": {
+      "label": "Spark",
+      "model": "phi3:mini",
+      "role": "planner",
+      "score": 0,
+      "wins": 0,
+      "losses": 0,
+      "judgements": 0
+    },
+    "builder": {
+      "label": "Atlas",
+      "model": "llama3.2:latest",
+      "role": "builder",
+      "score": 0,
+      "wins": 0,
+      "losses": 0,
+      "judgements": 0
+    },
+    "critic": {
+      "label": "Byst",
+      "model": "mistral:latest",
+      "role": "critic",
+      "score": 0,
+      "wins": 0,
+      "losses": 0,
+      "judgements": 0
+    }
+  },
+  "history": []
+}

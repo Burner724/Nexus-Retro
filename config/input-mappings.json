@@ -1,0 +1,11 @@
+{
+  "globalHotkeys": {
+    "pause": "Escape",
+    "fullscreen": "F11",
+    "saveState": "F5",
+    "loadState": "F8",
+    "screenshot": "F12",
+    "exitGame": "Shift+Escape"
+  },
+  "systems": {}
+}

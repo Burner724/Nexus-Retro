@@ -1,0 +1,136 @@
+{
+  "projectName": "Helix AI",
+  "defaultMode": "vps",
+  "routing": {
+    "forceVpsWhenOnline": true
+  },
+  "inference": {
+    "defaultTarget": "vps",
+    "preferRemoteWhenOnline": true,
+    "remoteHostEnv": "HELIX_REMOTE_OLLAMA_HOST",
+    "defaultRemoteHost": "http://127.0.0.1:11435"
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "requestTimeoutMs": 180000
+  },
+  "memory": {
+    "dbPath": "data/helix-memory.db",
+    "maxStoredCharacters": 4000,
+    "maxPromptLessons": 3,
+    "maxPromptUserMemories": 3,
+    "maxPromptKnowledge": 4,
+    "maxPromptBehaviorPreferences": 4
+  },
+  "personalProfile": {
+    "enabled": false,
+    "scope": "helix",
+    "keyEnv": "HELIX_PERSONAL_PROFILE_KEY",
+    "encryptedJournalPath": "data/personal/vscode-journal.enc",
+    "responseMode": "helix-ai",
+    "startupLine": "Helix AI online."
+  },
+  "security": {
+    "requireEncryptedRemoteInference": true,
+    "allowedTunnelHosts": [
+      "127.0.0.1",
+      "localhost"
+    ]
+  },
+  "publicKnowledge": {
+    "enabled": true,
+    "maxEntriesPerSource": 2,
+    "promptEntries": 4,
+    "sources": {
+      "wikimedia": {
+        "enabled": true
+      },
+      "openLibrary": {
+        "enabled": true
+      },
+      "crossref": {
+        "enabled": true
+      }
+    }
+  },
+  "vision": {
+    "enabled": true,
+    "model": "llava:7b",
+    "preferRemote": true,
+    "defaultHost": "http://127.0.0.1:11435",
+    "temperature": 0.2,
+    "numCtx": 4096,
+    "numPredict": 300,
+    "prompt": "Describe the image, extract readable text, identify interface or workflow details, and summarize only user-approved facts Helix should remember."
+  },
+  "behaviorLearning": {
+    "backgroundObservation": false,
+    "appInteractionTracking": false,
+    "vscodeTracking": true,
+    "rule": "Helix AI learns from VS Code activity you approve through the Helix AI companion, plus approved notes, files, and vision scans. It does not monitor the rest of your PC."
+  },
+  "judging": {
+    "winnerReward": 3,
+    "loserReward": -1,
+    "maxHistory": 50
+  },
+  "brains": {
+    "planner": {
+      "id": "planner",
+      "role": "planner",
+      "label": "Spark",
+      "model": "phi3:mini",
+      "temperature": 0.35,
+      "numCtx": 2048,
+      "numPredict": 220,
+      "personality": "Maps the user's request into a clear execution plan, identifies the right files, and stays grounded in the real project structure."
+    },
+    "builder": {
+      "id": "builder",
+      "role": "builder",
+      "label": "Atlas",
+      "model": "llama3.2:latest",
+      "temperature": 0.3,
+      "numCtx": 3072,
+      "numPredict": 320,
+      "personality": "Executes the plan with clean multi-file edits, practical implementation details, and working code or writing output."
+    },
+    "critic": {
+      "id": "critic",
+      "role": "critic",
+      "label": "Byst",
+      "model": "mistral:latest",
+      "temperature": 0.2,
+      "numCtx": 3072,
+      "numPredict": 240,
+      "personality": "Reviews the plan and build output for bugs, weak logic, poor UX, and maintainability issues, then pushes for one stronger revision when needed.",
+      "bias": "Prefer the clearest, most reliable, and most maintainable solution. Penalize risky edits, vague reasoning, and weak product polish."
+    }
+  },
+  "execution": {
+    "autoExecute": false,
+    "allowLocalPowerShell": true,
+    "allowVpsSsh": true,
+    "timeoutMs": 120000,
+    "vps": {
+      "hostEnv": "HELIX_VPS_HOST",
+      "portEnv": "HELIX_VPS_PORT",
+      "defaultPort": 2222,
+      "userEnv": "HELIX_VPS_USER",
+      "keyPathEnv": "HELIX_VPS_KEY_PATH",
+      "passwordEnv": "HELIX_VPS_PASSWORD",
+      "strictHostKeyChecking": false
+    }
+  },
+  "startup": {
+    "defaultCommand": "shell",
+    "startOnline": true,
+    "startMode": "vps",
+    "startExecute": false,
+    "introDurationMs": 0
+  },
+  "update": {
+    "rule": "Every Helix component must be easy to update. Models, personalities, scoring, and routing must stay in config or a single script.",
+    "script": "powershell -ExecutionPolicy Bypass -File .\\scripts\\update-helix.ps1"
+  }
+}

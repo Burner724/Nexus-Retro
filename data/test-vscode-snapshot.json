@@ -1,0 +1,24 @@
+{
+  "reason": "learn-from-this",
+  "workspace": { "name": "Helix Desktop", "path": "C:\\Users\\leogr\\Downloads\\Helix Desktop" },
+  "activeFile": {
+    "path": "C:\\Users\\leogr\\Downloads\\Helix Desktop\\app\\src\\Dashboard.jsx",
+    "fileName": "Dashboard.jsx",
+    "relativePath": "app\\src\\Dashboard.jsx",
+    "languageId": "javascriptreact",
+    "lineCount": 300
+  },
+  "recentCommands": ["workbench.action.files.save", "editor.action.formatDocument"],
+  "styleHints": {
+    "indentStyle": "spaces",
+    "indentSize": 2,
+    "quoteStyle": "double",
+    "semicolonStyle": "minimal",
+    "commentStyle": "light",
+    "namingStyle": "camelCase"
+  },
+  "changeSummary": {
+    "touchedLines": 12,
+    "insertedCharacters": 180
+  }
+}

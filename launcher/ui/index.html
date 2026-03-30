@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Helix AI Control Panel</title>
+  <style>
+    :root{--bg:#05070c;--panel:#0d131c;--panel2:#101823;--line:rgba(255,94,132,.18);--line2:rgba(255,118,152,.34);--accent:#ff5f87;--accent2:#ff87a5;--text:#f4f7fb;--muted:#8893a6;--warn:#ffd991;--danger:#ffb0ba;--shadow:0 18px 48px rgba(0,0,0,.35);--mono:"Cascadia Code","Consolas",monospace;--sans:"Segoe UI","Bahnschrift",sans-serif}
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:
+      radial-gradient(circle at 12% 10%,rgba(255,92,129,.14),transparent 22%),
+      radial-gradient(circle at 82% 14%,rgba(255,92,129,.08),transparent 20%),
+      linear-gradient(160deg,#04060a 0%,#0a1018 42%,#07090f 100%);color:var(--text);font-family:var(--sans)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background:
+      linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:100% 42px,42px 100%}
+    .shell{height:100%;padding:22px;display:grid;grid-template-rows:180px minmax(0,1fr);gap:18px}
+    .panel{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);background:
+      linear-gradient(180deg,rgba(255,255,255,.03),transparent 38%),
+      linear-gradient(180deg,rgba(17,24,33,.9),rgba(9,12,18,.96))}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:24px 28px}
+    .eyebrow{font:700 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ff9ab4;margin-bottom:16px}
+    h1{margin:0;font:800 46px/.96 "Bahnschrift SemiBold",var(--sans);letter-spacing:.03em}
+    .subtitle{margin:14px 0 0;max-width:900px;color:#cad2de;font-size:15px;line-height:1.55}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .chip,.status-pill{padding:10px 14px;border-radius:999px;border:1px solid rgba(255,110,144,.2);background:rgba(255,96,131,.08);color:var(--text);font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .status-pill.busy{background:rgba(255,180,96,.08);border-color:rgba(255,209,139,.24);color:var(--warn)}
+    .hero-visual{display:grid;grid-template-rows:1fr auto;gap:12px}
+    #helixCanvas{width:100%;height:100%;min-height:116px;border-radius:20px;border:1px solid rgba(255,107,143,.14);background:
+      radial-gradient(circle at 50% 50%,rgba(255,92,129,.14),transparent 58%),
+      linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0))}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .fact{padding:12px 14px;border-radius:16px;background:rgba(8,11,16,.72);border:1px solid rgba(255,106,143,.14)}
+    .fact .k{color:var(--muted);font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+    .fact .v{font-size:13px;line-height:1.4}
+    .layout{min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,.95fr);gap:18px}
+    .chat-panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:20px}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .title{font:700 18px/1.1 "Bahnschrift SemiBold",var(--sans);letter-spacing:.04em}
+    .sub{color:var(--muted);font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;margin-top:6px}
+    .chat-stack{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 230px;gap:14px}
+    .transcript,.console{min-height:0;overflow:auto;padding:16px;border-radius:16px;background:rgba(6,9,14,.74);border:1px solid rgba(255,101,138,.12)}
+    .transcript{display:flex;flex-direction:column;gap:12px}
+    .message{max-width:min(760px,90%);padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.04);font-size:14px;line-height:1.55;white-space:pre-wrap}
+    .message .meta{display:block;margin-bottom:7px;color:var(--muted);font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .message .tail{margin-top:10px;color:#ffb6c8;font:700 11px/1.4 var(--mono)}
+    .message.user{align-self:flex-end;background:linear-gradient(180deg,rgba(255,96,131,.14),rgba(98,32,50,.24));border-color:rgba(255,108,143,.22)}
+    .message.helix{align-self:flex-start;background:linear-gradient(180deg,rgba(17,24,34,.92),rgba(10,15,22,.96));border-color:rgba(255,105,141,.14)}
+    .typing{opacity:.88}.typing:after{content:" ...";animation:dots 1.2s steps(4,end) infinite}@keyframes dots{0%{content:" "}25%{content:" ."}50%{content:" .."}75%{content:" ..."}100%{content:" "}}
+    .console{font:12px/1.55 var(--mono);color:#ccd4df}
+    .line{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:3px 0}.time{color:var(--muted)}.line.error .text{color:var(--danger)}.line.system .text{color:var(--warn)}
+    .composer{display:grid;grid-template-columns:minmax(0,1fr) 146px;gap:12px}
+    textarea,input,select,button{font:inherit} textarea,input,select{width:100%;border:1px solid rgba(255,101,138,.16);background:rgba(8,11,17,.92);color:var(--text);border-radius:16px;padding:14px 16px;outline:none}
+    textarea:focus,input:focus,select:focus{border-color:var(--line2);box-shadow:0 0 0 1px rgba(255,101,138,.18),0 0 26px rgba(255,81,118,.12)} textarea{resize:none;min-height:72px;line-height:1.5}
+    button{cursor:pointer;border-radius:16px;border:1px solid rgba(255,110,145,.2);color:var(--text);background:linear-gradient(180deg,rgba(255,91,127,.18),rgba(110,31,56,.38));box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px rgba(0,0,0,.28);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+    button:hover{transform:translateY(-1px);border-color:rgba(255,126,157,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px rgba(0,0,0,.34)} button:disabled{opacity:.5;cursor:default;transform:none}
+    .send{font:800 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .sidebar{min-height:0;display:grid;grid-template-rows:auto auto auto;gap:14px}
+    .compact{padding:18px}
+    .runtime-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .field{display:grid;gap:8px}.field label,.ops-head{color:var(--muted);font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+    .toggle-row{display:flex;gap:12px;margin-top:14px}.toggle{flex:1;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(8,11,17,.72);border:1px solid rgba(255,101,138,.12)} .toggle input{width:18px;height:18px;accent-color:var(--accent);margin:0;padding:0}
+    .route-text{margin-top:14px;color:#ccd4df;font-size:13px;line-height:1.55}
+    .brain-grid,.service-grid{display:grid;gap:10px;margin-top:14px}
+    .brain,.service{padding:14px;border-radius:16px;background:rgba(8,11,17,.76);border:1px solid rgba(255,101,138,.12)}
+    .brain .name,.service .name{color:#ffabc0;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+    .brain .value,.service .value{font-size:14px;line-height:1.45}.brain .persona{margin-top:6px;color:var(--muted);font-size:12px}
+    .ops{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ops button{min-height:48px;padding:0 14px;text-align:left;font:700 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .note{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.5}
+    @media (max-width:1260px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="panel hero">
+      <div>
+        <div class="eyebrow">Autonomous AI Control Deck</div>
+        <h1>Helix AI Control Panel</h1>
+        <p class="subtitle">A cleaner desktop shell for talking to Helix, watching judged rounds stream live, and controlling the VPS-first runtime without fighting a glitchy launcher.</p>
+        <div class="chips">
+          <div class="chip" id="routeChip">ONLINE · VPS</div>
+          <div class="chip" id="statusChip">READY</div>
+          <div class="chip">THREE-BRAIN JUDGE LOOP</div>
+          <div class="chip">LOCAL MEMORY + PUBLIC SYNC</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <canvas id="helixCanvas" width="320" height="150"></canvas>
+        <div class="facts">
+          <div class="fact"><div class="k">Startup</div><div class="v" id="factStartup">Online + VPS</div></div>
+          <div class="fact"><div class="k">Inference</div><div class="v" id="factHost">http://127.0.0.1:11435</div></div>
+          <div class="fact"><div class="k">Port</div><div class="v" id="factPort">2222</div></div>
+        </div>
+      </div>
+    </section>
+    <main class="layout">
+      <section class="panel chat-panel">
+        <div class="head">
+          <div><div class="title">Helix Chat</div><div class="sub">Talk to the AI and watch the round execute</div></div>
+          <div class="status-pill" id="busyPill">Ready</div>
+        </div>
+        <div class="chat-stack">
+          <div class="transcript" id="transcript"></div>
+          <div class="console" id="consoleFeed"></div>
+        </div>
+        <div class="composer">
+          <textarea id="promptBox" placeholder="Talk to Helix here. Ask it to inspect the VPS, summarize a task, or plan the next move."></textarea>
+          <button class="send" id="sendButton">Send</button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel compact">
+          <div class="title">Runtime</div><div class="sub">Control the active route and execution mode</div>
+          <div class="toggle-row">
+            <div class="toggle"><input type="checkbox" id="onlineBox" checked><label for="onlineBox">Start online</label></div>
+            <div class="toggle"><input type="checkbox" id="executeBox"><label for="executeBox">Auto execute</label></div>
+          </div>
+          <div class="runtime-grid">
+            <div class="field"><label for="modeBox">Mode</label><select id="modeBox"><option value="vps">VPS</option><option value="local">Local</option></select></div>
+            <div class="field"><label for="remoteHostBox">Remote host</label><input id="remoteHostBox" type="text"></div>
+          </div>
+          <div class="route-text" id="routeText">Helix is configured for VPS-first startup.</div>
+        </section>
+        <section class="panel compact">
+          <div class="title">Brain Matrix</div><div class="sub">Models and live services inside the stack</div>
+          <div class="brain-grid" id="brainGrid"></div>
+          <div class="service-grid" id="serviceGrid"></div>
+        </section>
+        <section class="panel compact">
+          <div class="title">Operations</div><div class="sub">Fast actions for checks, rebuilds, and routing</div>
+          <div class="ops">
+            <button data-action="check">Check System</button><button data-action="score">Show Score</button>
+            <button data-action="memory">Show Memory</button><button data-action="sync">Sync Topic</button>
+            <button data-action="tunnel">Start Tunnel</button><button data-action="setup">Setup VPS</button>
+            <button data-action="update">Update App</button><button data-action="deploy">Deploy Desktop</button>
+            <button data-action="rebuild">Rebuild GUI</button><button id="clearFeedButton" type="button">Clear Feed</button>
+          </div>
+          <div class="note">The control panel talks to your existing Helix CLI locally, so chat, memory, score, and VPS actions stay inside the same toolchain.</div>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <script>
+    const transcript=document.getElementById("transcript"),consoleFeed=document.getElementById("consoleFeed"),promptBox=document.getElementById("promptBox"),sendButton=document.getElementById("sendButton"),clearFeedButton=document.getElementById("clearFeedButton"),routeChip=document.getElementById("routeChip"),statusChip=document.getElementById("statusChip"),busyPill=document.getElementById("busyPill"),routeText=document.getElementById("routeText"),onlineBox=document.getElementById("onlineBox"),executeBox=document.getElementById("executeBox"),modeBox=document.getElementById("modeBox"),remoteHostBox=document.getElementById("remoteHostBox"),factStartup=document.getElementById("factStartup"),factHost=document.getElementById("factHost"),factPort=document.getElementById("factPort"),brainGrid=document.getElementById("brainGrid"),serviceGrid=document.getElementById("serviceGrid"),canvas=document.getElementById("helixCanvas"),ctx=canvas.getContext("2d");
+    let busy=false,thinkingBubble=null,angle=0;
+    const hostPost=(type,payload={})=>window.chrome?.webview?.postMessage({type,payload});
+    const state=()=>({online:onlineBox.checked,execute:executeBox.checked,mode:modeBox.value,remoteHost:remoteHostBox.value.trim()});
+    function setBusy(next,text){busy=next;sendButton.disabled=next;document.querySelectorAll(".ops button").forEach(b=>{if(b.id!=="clearFeedButton")b.disabled=next});busyPill.textContent=text||(next?"Running":"Ready");statusChip.textContent=(text||(next?"Running":"Ready")).toUpperCase();busyPill.classList.toggle("busy",next);statusChip.classList.toggle("busy",next);sendButton.textContent=next?"Running":"Send"}
+    function updateRoute(){const s=state(),route=s.online?`ONLINE · ${s.mode.toUpperCase()} · ${s.remoteHost||"host not set"}`:`OFFLINE · ${s.mode.toUpperCase()}`;routeChip.textContent=route;routeText.textContent=s.online?`Helix will prefer remote inference and VPS routing. Host: ${s.remoteHost||"not set yet"}.`:"Helix is in offline mode and will stay on local inference until you switch it back online.";factStartup.textContent=`${s.online?"Online":"Offline"} + ${s.mode.toUpperCase()}`;factHost.textContent=s.remoteHost||"not set"}
+    function chat(role,text,meta="",extra=""){const el=document.createElement("article");el.className=`message ${role} ${extra}`.trim();el.innerHTML=`<span class="meta">${role==="user"?"Operator":"Helix"}</span><div>${text.replace(/</g,"&lt;")}</div>${meta?`<div class="tail">${meta.replace(/</g,"&lt;")}</div>`:""}`;transcript.appendChild(el);transcript.scrollTop=transcript.scrollHeight;return el}
+    function line(text,level="stdout",time=""){const el=document.createElement("div");el.className=`line ${level}`;el.innerHTML=`<div class="time">${time||"--:--:--"}</div><div class="text"></div>`;el.querySelector(".text").textContent=text;consoleFeed.appendChild(el);while(consoleFeed.children.length>180)consoleFeed.removeChild(consoleFeed.firstChild);consoleFeed.scrollTop=consoleFeed.scrollHeight}
+    function render(container,cards,kind){container.innerHTML="";cards.forEach(card=>{const el=document.createElement("div");el.className=kind;el.innerHTML=kind==="brain"?`<div class="name">${card.label}</div><div class="value">${card.model}</div><div class="persona">${card.persona}</div>`:`<div class="name">${card.label}</div><div class="value">${card.value}</div>`;container.appendChild(el)})}
+    function sendChat(){const message=promptBox.value.trim();if(!message||busy)return;chat("user",message);thinkingBubble=chat("helix","Thinking","Judged round in progress","typing");hostPost("send-chat",{...state(),message});promptBox.value="";setBusy(true,"Thinking")}
+    function action(name){if(busy&&name!=="clear-feed")return;if(name==="clear-feed"){consoleFeed.innerHTML="";line("System feed cleared.","system",new Date().toLocaleTimeString("en-US",{hour12:false}));return}hostPost("run-action",{...state(),action:name,topic:promptBox.value.trim()});if(name!=="tunnel")setBusy(true,`Running ${name}`)}
+    function onHost(msg){switch(msg.type){case"bootstrap":onlineBox.checked=msg.payload.startup.online;executeBox.checked=msg.payload.startup.execute;modeBox.value=msg.payload.startup.mode;remoteHostBox.value=msg.payload.startup.remoteHost;routeChip.textContent=msg.payload.route;statusChip.textContent=msg.payload.statusText.toUpperCase();factStartup.textContent=`${msg.payload.startup.online?"Online":"Offline"} + ${msg.payload.startup.mode.toUpperCase()}`;factHost.textContent=msg.payload.startup.remoteHost;factPort.textContent=msg.payload.startup.port;render(brainGrid,msg.payload.brains,"brain");render(serviceGrid,msg.payload.services,"service");updateRoute();break;case"assistant-message":if(thinkingBubble){thinkingBubble.remove();thinkingBubble=null}chat("helix",msg.payload.text,msg.payload.meta||"");setBusy(false,"Ready");break;case"console-line":line(msg.payload.text,msg.payload.level,msg.payload.timestamp);break;case"status":setBusy(!!msg.payload.busy,msg.payload.text||"Ready");if(msg.payload.route)routeChip.textContent=msg.payload.route;break}}
+    function animate(){const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,span=w*.72,amp=h*.22;ctx.clearRect(0,0,w,h);const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(255,98,137,.06)");g.addColorStop(1,"rgba(255,98,137,0)");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle="rgba(255,104,142,.18)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(w*.08,cy);ctx.lineTo(w*.92,cy);ctx.stroke();let aPrev=null,bPrev=null;for(let i=0;i<=150;i++){const p=i/150,x=w*.14+p*span,ph=p*Math.PI*7.6+angle,depth=(Math.cos(ph)+1)*.5,stretch=.55+depth*.45,off=Math.sin(ph)*amp,a={x,y:cy+off*stretch},b={x,y:cy-off*stretch};if(aPrev){ctx.strokeStyle="#ff6a92";ctx.lineWidth=3.1;ctx.beginPath();ctx.moveTo(aPrev.x,aPrev.y);ctx.lineTo(a.x,a.y);ctx.stroke()}if(bPrev){ctx.strokeStyle="rgba(148,50,78,.92)";ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(bPrev.x,bPrev.y);ctx.lineTo(b.x,b.y);ctx.stroke()}if(i%10===0){ctx.strokeStyle="rgba(255,184,198,.55)";ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();const r=3.6+depth*2.4;ctx.fillStyle="rgba(255,222,229,.92)";ctx.beginPath();ctx.arc(a.x,a.y,r,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,r-.45,0,Math.PI*2);ctx.fill()}aPrev=a;bPrev=b}angle+=.042;requestAnimationFrame(animate)}
+    sendButton.addEventListener("click",sendChat);clearFeedButton.addEventListener("click",()=>action("clear-feed"));promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>action(btn.dataset.action)));[onlineBox,executeBox,modeBox,remoteHostBox].forEach(el=>{el.addEventListener("input",updateRoute);el.addEventListener("change",updateRoute)});window.chrome?.webview?.addEventListener("message",e=>onHost(e.data));window.addEventListener("load",()=>{updateRoute();animate();hostPost("ui-ready",{})});
+  </script>
+</body>
+</html>

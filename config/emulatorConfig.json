@@ -1,0 +1,29 @@
+{
+  "productName": "Nexus Retro",
+  "systems": {
+    "gbc": {
+      "enabled": true,
+      "romPath": "./roms/gbc",
+      "corePath": "./cores/gbc",
+      "fileExtensions": [".gb", ".gbc"]
+    },
+    "gba": {
+      "enabled": true,
+      "romPath": "./roms/gba",
+      "corePath": "./cores/gba",
+      "fileExtensions": [".gba"]
+    },
+    "snes": {
+      "enabled": true,
+      "romPath": "./roms/snes",
+      "corePath": "./cores/snes",
+      "fileExtensions": [".sfc", ".smc"]
+    },
+    "n64": {
+      "enabled": true,
+      "romPath": "./roms/n64",
+      "corePath": "./cores/n64",
+      "fileExtensions": [".z64", ".n64", ".v64"]
+    }
+  }
+}

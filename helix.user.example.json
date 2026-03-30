@@ -1,0 +1,38 @@
+{
+  "startup": {
+    "startOnline": true,
+    "startMode": "vps",
+    "startExecute": false
+  },
+  "execution": {
+    "vps": {
+      "defaultPort": 2222
+    }
+  },
+  "inference": {
+    "defaultRemoteHost": "http://127.0.0.1:11435"
+  },
+  "ollama": {
+    "requestTimeoutMs": 90000
+  },
+  "vision": {
+    "model": "llava:7b",
+    "defaultHost": "http://127.0.0.1:11435"
+  },
+  "publicKnowledge": {
+    "enabled": true
+  },
+  "behaviorLearning": {
+    "backgroundObservation": false,
+    "appInteractionTracking": false,
+    "vscodeTracking": true
+  },
+  "personalProfile": {
+    "enabled": true,
+    "scope": "vscode",
+    "keyEnv": "HELIX_PERSONAL_PROFILE_KEY"
+  },
+  "security": {
+    "requireEncryptedRemoteInference": true
+  }
+}

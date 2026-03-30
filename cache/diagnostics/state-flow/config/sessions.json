@@ -1,0 +1,29 @@
+{
+  "activeSession": null,
+  "games": {
+    "51a88f5e": {
+      "playCount": 1,
+      "lastPlayed": "2026-03-30T01:21:54.412Z",
+      "totalPlayTimeMs": 31,
+      "lastStateSlot": "resume",
+      "lastStateSavedAt": "2026-03-30T01:21:54.406Z",
+      "lastStateLoadedAt": "2026-03-30T01:21:54.399Z",
+      "saveStates": {
+        "1": {
+          "slot": "1",
+          "filePath": "C:\\Users\\leogr\\Downloads\\Helix Desktop\\cache\\diagnostics\\state-flow\\states\\51a88f5e-slot-1.json",
+          "savedAt": "2026-03-30T01:21:54.389Z",
+          "loadedAt": "2026-03-30T01:21:54.399Z",
+          "kind": "manual"
+        },
+        "resume": {
+          "slot": "resume",
+          "filePath": "C:\\Users\\leogr\\Downloads\\Helix Desktop\\cache\\diagnostics\\state-flow\\states\\51a88f5e-slot-resume.json",
+          "savedAt": "2026-03-30T01:21:54.406Z",
+          "loadedAt": null,
+          "kind": "resume"
+        }
+      }
+    }
+  }
+}

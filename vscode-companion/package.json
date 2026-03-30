@@ -1,0 +1,61 @@
+{
+  "name": "helix-personal",
+  "displayName": "Helix AI Companion",
+  "description": "VS Code memory companion for Helix AI.",
+  "publisher": "helix-local",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:codexPersonal.watchWhatIDo",
+    "onCommand:codexPersonal.learnFromThis",
+    "onCommand:codexPersonal.toggleWatching"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexPersonal.watchWhatIDo",
+        "title": "Helix AI: Watch What I Do"
+      },
+      {
+        "command": "codexPersonal.learnFromThis",
+        "title": "Helix AI: Learn From This"
+      },
+      {
+        "command": "codexPersonal.toggleWatching",
+        "title": "Helix AI: Toggle VS Code Watching"
+      }
+    ],
+    "configuration": {
+      "title": "Helix AI Companion",
+      "properties": {
+        "codexPersonal.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Helix AI VS Code companion."
+        },
+        "codexPersonal.autoLearnOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Capture a distilled learning snapshot when you save a file."
+        },
+        "codexPersonal.autoLearnOnSwitch": {
+          "type": "boolean",
+          "default": true,
+          "description": "Capture a distilled learning snapshot when you switch active editors."
+        },
+        "codexPersonal.helixRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit path to the Helix AI project root."
+        }
+      }
+    }
+  }
+}

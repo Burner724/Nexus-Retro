@@ -1,0 +1,131 @@
+{
+  "name": "nexus-retro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "packageManager": "npm@11.11.0",
+  "author": "Nexus Retro",
+  "description": "Nexus Retro is a standalone multi-core emulator shell for SNES, Nintendo 64, Game Boy Advance, and Game Boy Color.",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:5173 && set \"ELECTRON_RUN_AS_NODE=\" && set \"HELIX_RENDERER_URL=http://127.0.0.1:5173\" && electron .",
+    "preinstall": "node ./scripts/check-runtime.mjs",
+    "postinstall": "node ./scripts/patch-node-gyp-vs18.mjs",
+    "start": "npm run build && set \"ELECTRON_RUN_AS_NODE=\" && electron .",
+    "build": "npm run build:renderer",
+    "build:renderer": "vite build",
+    "build:native": "node ./scripts/build-native.mjs",
+    "verify:state": "set \"ELECTRON_RUN_AS_NODE=\" && electron ./scripts/verify-state-flow.mjs",
+    "install:content": "node ./scripts/install-legal-library.mjs",
+    "package": "npm run build && electron-builder --dir",
+    "package:win": "npm run build && electron-builder --win portable"
+  },
+  "engines": {
+    "node": ">=24.14.1 <25",
+    "npm": ">=11.11.0 <12"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "autoprefixer": "^10.4.27",
+    "classnames": "^2.5.1",
+    "framer-motion": "^12.38.0",
+    "fs-extra": "^11.3.4",
+    "lucide-react": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "prettier": "^3.8.1",
+    "vite": "^8.0.3",
+    "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "com.nexusretro.desktop",
+    "productName": "Nexus Retro",
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "assets/branding"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "dist/renderer/**/*",
+      "config/**/*",
+      "cache/library-cache.json",
+      "cores/versions.json",
+      "assets/**/*",
+      "native/**/*",
+      "package.json",
+      "!legacy/**/*",
+      "!dist-electron/**/*",
+      "!vendor/**/*"
+    ],
+    "asarUnpack": [
+      "native/build/Release/*.node"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "launcher/assets/helix-brand.ico"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "gb",
+          "gbc"
+        ],
+        "name": "Game Boy ROM",
+        "description": "Open Game Boy and Game Boy Color ROMs in Nexus Retro"
+      },
+      {
+        "ext": [
+          "gba"
+        ],
+        "name": "Game Boy Advance ROM",
+        "description": "Open Game Boy Advance ROMs in Nexus Retro"
+      },
+      {
+        "ext": [
+          "sfc",
+          "smc"
+        ],
+        "name": "SNES ROM",
+        "description": "Open Super Nintendo ROMs in Nexus Retro"
+      },
+      {
+        "ext": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "name": "Nintendo 64 ROM",
+        "description": "Open Nintendo 64 ROMs in Nexus Retro"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    }
+  }
+}

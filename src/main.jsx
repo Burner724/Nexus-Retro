@@ -1,0 +1,17 @@
+/**
+ * main.jsx is the renderer bootstrap file for the Vite entrypoint.
+ * It mounts the app shell and the shared renderer error boundary.
+ */
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
+import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import "./styles/app.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  </React.StrictMode>
+);

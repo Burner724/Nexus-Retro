@@ -1,0 +1,69 @@
+{
+  "general": {
+    "performancePreset": "balanced",
+    "showSplashOnLaunch": true,
+    "fullscreenOnLaunch": false,
+    "lowMemoryMode": false,
+    "confirmBeforeExitGame": true
+  },
+  "display": {
+    "retroWindowScale": 3,
+    "vsync": true,
+    "uiAnimations": true,
+    "shaderProfile": "clean",
+    "crtMaskOpacity": 0.14
+  },
+  "audio": {
+    "volume": 0.82,
+    "muteWhenUnfocused": false,
+    "latencyMs": 72
+  },
+  "input": {
+    "deadzone": 0.16,
+    "rumble": true,
+    "allowBackgroundInput": false,
+    "hotkeys": {
+      "pause": "Escape",
+      "fullscreen": "F11",
+      "saveState": "F5",
+      "loadState": "F8",
+      "screenshot": "F12",
+      "exitGame": "Shift+Escape"
+    }
+  },
+  "paths": {
+    "roms": {
+      "snes": [],
+      "n64": [],
+      "gba": [],
+      "gbc": []
+    },
+    "biosDirectory": "",
+    "saveDirectory": "",
+    "stateDirectory": "",
+    "screenshotDirectory": "",
+    "coreDirectory": ""
+  },
+  "systems": {
+    "snes": {
+      "resolutionScale": 1,
+      "frameLimit": 60,
+      "renderProfile": "balanced"
+    },
+    "n64": {
+      "resolutionScale": 1,
+      "frameLimit": 60,
+      "renderProfile": "performance"
+    },
+    "gba": {
+      "resolutionScale": 1,
+      "frameLimit": 60,
+      "renderProfile": "balanced"
+    },
+    "gbc": {
+      "resolutionScale": 1,
+      "frameLimit": 60,
+      "renderProfile": "quality"
+    }
+  }
+}
